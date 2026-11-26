@@ -36,6 +36,8 @@ but ignore rules alone cannot remove secrets already committed to a history.
    Protect private storage from direct web access, including on non-Apache
    servers where `.htaccess` is not honored.
 5. From the repository root, start the website with `php -S localhost:8000`.
+   With this machine's XAMPP PHP configuration, GD can be enabled for that
+   process with `C:\xampp3\php\php.exe -d extension=gd -S localhost:8000`.
    The website's local URL configuration currently assumes this host and port.
    The built-in server is for local development only and does not enforce
    Apache `.htaccess` rules; do not expose it publicly.
