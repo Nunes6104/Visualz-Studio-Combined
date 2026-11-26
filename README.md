@@ -44,6 +44,19 @@ but ignore rules alone cannot remove secrets already committed to a history.
 6. Configure a disposable database and complete the booking app's installation.
    Do not use production customer data for routine testing.
 
+### Local images
+
+When the site runs on `localhost`, images under `assets/img/` that are missing
+locally are downloaded once from `https://visualz-studio.com` and then served
+from `http://localhost:8000` (see `includes/remote_images.php`). If a download
+fails, the live URL is used and the download is retried after an hour.
+
+The live site is behind a Cloudflare bot challenge, which blocks these
+server-side downloads. To allow them, set `VISUALZ_IMAGE_SYNC_TOKEN` to a secret
+value before starting PHP and add a Cloudflare WAF skip rule for requests whose
+`X-Visualz-Image-Sync` header equals that value. `VISUALZ_IMAGE_SOURCE_URL`
+overrides the download source.
+
 ## Production migration and rollback
 
 Do not deploy this provisional copy until source, dependencies, configuration,

@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/../includes/remote_images.php';
+
 $site_name = 'Visualz - Studio';
 $site_domain = 'visualz-studio.com';
 $default_locale = 'pt';
@@ -33,6 +35,10 @@ function base_url(): string
 
 function asset_url(string $path = ''): string
 {
+	if (visualz_image_relative_path($path) !== null) {
+		return visualz_image_url($path);
+	}
+
 	return base_url() . '/' . ltrim($path, '/');
 }
 

@@ -11,7 +11,7 @@
 
     <title><?= vars('page_title') ?? lang('backend_section') ?> | Admin</title>
 
-    <link rel="icon" type="image/png" href="https://visualz-studio.com/assets/img/headerlogo.png">
+    <link rel="icon" type="image/png" href="<?= htmlspecialchars(image_url('assets/img/headerlogo.png')) ?>">
 
     <link rel="stylesheet" type="text/css" href="<?= asset_url('assets/vendor/trumbowyg/trumbowyg.min.css') ?>">
     <link rel="stylesheet" type="text/css" href="<?= asset_url('assets/vendor/select2/select2.min.css') ?>">

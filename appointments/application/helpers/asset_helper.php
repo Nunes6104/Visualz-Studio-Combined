@@ -1,5 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed');
 
+require_once __DIR__ . '/../../../includes/remote_images.php';
+
 /* ----------------------------------------------------------------------------
  * Easy!Appointments - Online Appointment Scheduler
  *
@@ -40,24 +42,28 @@ function asset_url(string $uri = '', ?string $protocol = null): string
 }
 
 /**
- * Image URL helper for images hosted at the Visualz public asset path.
+ * Image URL helper for images hosted at the Visualz public asset path (root assets/img/).
  *
- * @param string $uri Relative image URI.
- * @param string|null $protocol Valid URI protocol.
+ * When running locally, missing images are downloaded from the live website and served from localhost.
+ *
+ * @param string $uri Relative image URI (e.g. "assets/img/logoWhite.png").
+ * @param string|null $protocol Unused, kept for backwards compatibility.
  *
  * @return string Returns the final image URL.
  */
 function image_url(string $uri = '', ?string $protocol = null): string
 {
-    $url = asset_url($uri, $protocol);
+    return visualz_image_url($uri);
+}
 
-    if (str_contains($url, 'visualz-studio.com/appointments/assets/')) {
-        $url = str_replace(
-            'visualz-studio.com/appointments/assets/',
-            'visualz-studio.com/assets/',
-            $url,
-        );
+/**
+ * Makes sure the given Visualz public images exist locally (downloads missing ones when running locally).
+ *
+ * @param string ...$uris Relative image URIs (e.g. "assets/img/team/2.jpg").
+ */
+function ensure_local_images(string ...$uris): void
+{
+    foreach ($uris as $uri) {
+        visualz_ensure_local_image($uri);
     }
-
-    return $url;
 }

@@ -11,7 +11,7 @@
 
     <title><?= vars('page_title') ?? lang('account') ?> | Visualz Studio</title>
 
-    <link rel="icon" type="image/png" href="https://visualz-studio.com/assets/img/headerlogo.png">
+    <link rel="icon" type="image/png" href="<?= htmlspecialchars(image_url('assets/img/headerlogo.png')) ?>">
 
     <link rel="stylesheet" type="text/css"
           href="<?= asset_url('assets/css/themes/' . setting('theme', 'default') . '.css') ?>">

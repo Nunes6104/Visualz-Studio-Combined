@@ -90,7 +90,15 @@
                     </div>
                  
                 </div>
+                <?php
+                    ensure_local_images(
+                        'assets/img/team/any-provider.jpg',
+                        ...array_map(fn($provider) => 'assets/img/team/' . (int) $provider['id'] . '.jpg', vars('available_providers') ?? []),
+                    );
+                ?>
                 <script>
+                window.visualzTeamImageBaseUrl = <?= json_encode(visualz_public_base_url() . '/assets/img/team/') ?>;
+
                 document.addEventListener('DOMContentLoaded', () => {
                     const serviceList = document.getElementById('service-list');
                     const selectService = document.getElementById('select-service');
@@ -136,7 +144,7 @@
 
                             div.innerHTML = `
                                 <div class="provider-image-wrapper mb-2">
-                                    <img src="https://visualz-studio.com/assets/img/team/${id}.jpg"
+                                    <img src="${window.visualzTeamImageBaseUrl}${id}.jpg"
                                         alt="${name}"
                                         class="provider-image img-fluid rounded-circle shadow">
                                 </div>

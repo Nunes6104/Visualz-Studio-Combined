@@ -3,7 +3,7 @@
 <?php section('content'); ?>
 
 <div>
-    <img id="success-icon" class="mb-3" src="https://visualz-studio.com/assets/img/visualzBackBlack.png" alt="Logo Confirmation" style="width: 140px;"/>
+    <img id="success-icon" class="mb-3" src="<?= htmlspecialchars(image_url('assets/img/visualzBackBlack.png')) ?>" alt="Logo Confirmation" style="width: 140px;"/>
 </div>
 
 <div class="mb-5">
