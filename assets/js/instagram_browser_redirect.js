@@ -9,6 +9,8 @@
 
     var externalUrl = window.location.href;
     var isPortuguese = /^pt(?:-|$)/i.test(document.documentElement.lang);
+    var isAndroid = /Android/i.test(userAgent);
+    var isAppleMobile = /iPhone|iPad|iPod/i.test(userAgent);
     var modal = document.createElement('div');
     var style = document.createElement('style');
 
@@ -30,6 +32,8 @@
         'background: rgba(15, 23, 42, .82);' +
         'font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;' +
         'pointer-events: auto;' +
+        'user-select: text;' +
+        'overflow-y: auto;' +
         '}' +
         '#instagram-browser-redirect .instagram-browser-redirect__dialog {' +
         'width: min(100%, 420px);' +
@@ -52,7 +56,9 @@
         'font-size: 15px;' +
         'line-height: 1.55;' +
         '}' +
-        '#instagram-browser-redirect button {' +
+        '#instagram-browser-redirect .instagram-browser-redirect__button {' +
+        'display: block;' +
+        'box-sizing: border-box;' +
         'width: 100%;' +
         'min-height: 46px;' +
         'padding: 10px 18px;' +
@@ -64,12 +70,14 @@
         'font: inherit;' +
         'font-size: 15px;' +
         'font-weight: 700;' +
+        'line-height: 26px;' +
+        'text-decoration: none;' +
         '}' +
-        '#instagram-browser-redirect button:focus-visible {' +
+        '#instagram-browser-redirect .instagram-browser-redirect__button:focus-visible {' +
         'outline: 3px solid rgba(23, 35, 49, .35);' +
         'outline-offset: 3px;' +
         '}' +
-        '#instagram-browser-redirect button:hover {' +
+        '#instagram-browser-redirect .instagram-browser-redirect__button:hover {' +
         'background: #304558;' +
         '}' +
         '@media (max-width: 480px) {' +
@@ -88,22 +96,34 @@
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-labelledby', 'instagram-browser-redirect-title');
+    modal.setAttribute('tabindex', '-1');
     modal.innerHTML =
         '<div class="instagram-browser-redirect__dialog">' +
         '<h1 id="instagram-browser-redirect-title">' +
         (isPortuguese ? 'Abrir no seu navegador' : 'Open in your browser') +
         '</h1>' +
         '<p>' +
-        (isPortuguese ? 'Esta p\u00e1gina funciona melhor no navegador do seu dispositivo. Abra-a l\u00e1 para continuar.' : 'This page works best in your device browser. Open it there to continue.') +
+        (isAppleMobile ?
+            (isPortuguese ? 'O bot\u00e3o tenta abrir o Chrome, se estiver instalado. Se n\u00e3o funcionar, toque no menu \u2026 do Instagram e escolha \u201cAbrir no navegador\u201d.' : 'The button tries to open Chrome if it is installed. If it does not work, tap Instagram\u2019s \u2026 menu and choose \u201cOpen in browser\u201d.') :
+            (isPortuguese ? 'Se o bot\u00e3o n\u00e3o funcionar, toque no menu \u2026 do Instagram e escolha \u201cAbrir no navegador\u201d.' : 'If the button does not work, tap Instagram\u2019s \u2026 menu and choose \u201cOpen in browser\u201d.')) +
         '</p>' +
-        '<button type="button" id="instagram-browser-redirect-button">' +
-        (isPortuguese ? 'Abrir navegador do dispositivo' : 'Open device browser') +
-        '</button>' +
+        ((isAndroid || isAppleMobile) && /^https?:\/\//i.test(externalUrl) ?
+            '<a class="instagram-browser-redirect__button" id="instagram-browser-redirect-button">' +
+            (isAppleMobile ?
+                (isPortuguese ? 'Tentar abrir no Chrome' : 'Try opening in Chrome') :
+                (isPortuguese ? 'Tentar abrir no navegador' : 'Try opening in browser')) +
+            '</a>' : '') +
         '</div>';
 
-    document.documentElement.appendChild(modal);
+    var button = modal.querySelector('#instagram-browser-redirect-button');
 
-    var button = document.getElementById('instagram-browser-redirect-button');
+    if (button && isAndroid) {
+        var destination = new URL(externalUrl);
+        button.href = 'intent://' + destination.host + destination.pathname + destination.search + destination.hash +
+            '#Intent;scheme=' + destination.protocol.replace(':', '') + ';end';
+    } else if (button && isAppleMobile) {
+        button.href = externalUrl.replace(/^https:/i, 'googlechromes:').replace(/^http:/i, 'googlechrome:');
+    }
 
     var blockBackgroundInteraction = function (event) {
         if (!modal.contains(event.target)) {
@@ -126,40 +146,21 @@
     document.addEventListener('focusin', function (event) {
         if (!modal.contains(event.target)) {
             event.preventDefault();
-            button.focus();
+            (button || modal).focus();
         }
     }, true);
 
-    button.addEventListener('click', function () {
-        var isAndroid = /Android/i.test(userAgent);
-        var isAppleMobile = /iPhone|iPad|iPod/i.test(userAgent);
-
-        if (isAndroid) {
-            var destination = new URL(externalUrl);
-            var intentUrl = 'intent://' + destination.host + destination.pathname + destination.search + destination.hash;
-            window.location.href = intentUrl + '#Intent;scheme=' + destination.protocol.replace(':', '') + ';package=com.android.chrome;end';
-            return;
-        }
-
-        if (isAppleMobile && /^https:/i.test(externalUrl)) {
-            window.location.href = externalUrl.replace(/^https:\/\//i, 'x-safari-https://');
-            return;
-        }
-
-        var browserWindow = window.open(externalUrl, '_blank', 'noopener,noreferrer');
-
-        if (!browserWindow) {
-            window.location.href = externalUrl;
-        }
-    });
-
-    var disableBackground = function () {
-        if (document.body) {
-            document.body.inert = true;
-        }
+    var showModal = function () {
+        Array.prototype.forEach.call(document.body.children, function (child) {
+            child.inert = true;
+        });
+        document.body.appendChild(modal);
+        (button || modal).focus();
     };
 
-    disableBackground();
-    document.addEventListener('DOMContentLoaded', disableBackground, { once: true });
-    button.focus();
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', showModal, { once: true });
+    } else {
+        showModal();
+    }
 }());
