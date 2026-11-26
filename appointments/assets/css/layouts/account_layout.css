@@ -1,0 +1,208 @@
+/* ----------------------------------------------------------------------------
+ * Easy!Appointments - Online Appointment Scheduler
+ *
+ * @package     EasyAppointments
+ * @author      A.Tselegidis <alextselegidis@gmail.com>
+ * @copyright   Copyright (c) Alex Tselegidis
+ * @license     https://opensource.org/licenses/GPL-3.0 - GPLv3
+ * @link        https://easyappointments.org
+ * @since       v1.5.0
+ * ---------------------------------------------------------------------------- */
+html,
+body {
+  min-height: 100%;
+}
+
+body.account-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  overflow-x: hidden;
+  color: #fff;
+  background: #111;
+}
+
+#login-frame {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 32px);
+  max-width: 560px;
+  margin: 32px auto;
+  padding: clamp(28px, 6vw, 58px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  background: rgba(20, 20, 20, 0.78);
+  box-shadow: 0 22px 65px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+}
+
+.account-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #000;
+  isolation: isolate;
+}
+
+.account-background::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  content: '';
+  background: rgba(0, 0, 0, 0.66);
+}
+
+.account-background__image {
+  position: absolute;
+  inset: -2%;
+  background: var(--account-background-image) center / cover no-repeat;
+  opacity: 0;
+  transform: scale(1.04);
+  animation: account-background-rotate 36s ease-in-out infinite;
+  animation-delay: var(--account-background-delay, 0s);
+}
+
+@keyframes account-background-rotate {
+  0%, 6% { opacity: 1; transform: scale(1.04); }
+  10%, 100% { opacity: 0; transform: scale(1.08); }
+}
+
+.account-brand {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 34px;
+}
+
+.account-brand img {
+  display: block;
+  width: min(220px, 65vw);
+  height: auto;
+}
+
+.account-footer {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 34px;
+  color: #bdbdbd;
+  font-size: 0.78rem;
+}
+
+.account-footer a,
+.forgot-password {
+  color: #fff;
+}
+
+.account-footer a:hover,
+.account-footer a:focus,
+.forgot-password:hover,
+.forgot-password:focus {
+  color: #d1d1d1;
+}
+
+.login-intro {
+  text-align: center;
+}
+
+.login-kicker {
+  display: block;
+  margin-bottom: 10px;
+  color: #bdbdbd;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.login-intro h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.55rem, 4vw, 2rem);
+  font-weight: 500;
+}
+
+.login-intro p {
+  margin: 12px 0 0;
+  color: #d0d0d0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+#login-frame hr {
+  margin: 28px 0;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.account-form .form-label {
+  color: #f2f2f2;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.account-field {
+  margin-bottom: 22px;
+}
+
+.account-form .form-control {
+  min-height: 46px;
+  border: 1px solid #686868;
+  border-radius: 2px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.account-form .form-control::placeholder {
+  color: #a7a7a7;
+}
+
+.account-form .form-control:focus {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+
+.account-form__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.account-form__actions .btn {
+  min-height: 44px;
+  min-width: 120px;
+  border-color: #fff;
+  border-radius: 2px;
+  color: #222;
+  background: #fff;
+  font-weight: 600;
+}
+
+.account-form__actions .btn:hover,
+.account-form__actions .btn:focus {
+  border-color: #ddd;
+  color: #222;
+  background: #ddd;
+}
+
+@media (max-width: 640px) {
+  #login-frame {
+    width: calc(100% - 20px);
+    margin: 10px auto;
+    padding: 28px 20px;
+  }
+
+  .account-form__actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .account-form__actions .btn {
+    width: 100%;
+  }
+}

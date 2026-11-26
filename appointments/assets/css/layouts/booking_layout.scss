@@ -1,0 +1,857 @@
+/* ----------------------------------------------------------------------------
+ * Easy!Appointments - Online Appointment Scheduler
+ *
+ * @package     EasyAppointments
+ * @author      A.Tselegidis <alextselegidis@gmail.com>
+ * @copyright   Copyright (c) Alex Tselegidis
+ * @license     https://opensource.org/licenses/GPL-3.0 - GPLv3
+ * @link        https://easyappointments.org
+ * @since       v1.5.0
+ * ---------------------------------------------------------------------------- */
+
+root {
+    display: block;
+}
+
+html,
+body {
+    height: 100%;
+    min-height: 100%;
+}
+
+#main {
+    min-height: 100%;
+}
+
+/* BOOK APPOINTMENT WIZARD
+ ------------------------------------------------------------------------------ */
+
+#book-appointment-wizard {
+    min-height: 480px;
+    padding: 0;
+    margin: auto;
+}
+
+#book-appointment-wizard #header {
+    overflow: auto;
+    height: auto;
+    padding: 20px 15px;
+    background: #429a82;
+}
+
+#book-appointment-wizard #company-name {
+    float: none;
+    display: block;
+    text-align: center;
+    font-size: 24px;
+    font-weight: lighter;
+    color: #fff;
+    margin: 20px 0;
+
+    #company-logo {
+        display: block;
+        margin: 14px auto;
+        max-height: 56px;
+    }
+
+    .display-booking-selection {
+        color: #225d4d;
+        border-right-color: #225d4d !important;
+        font-size: 60%;
+        font-weight: normal;
+    }
+}
+
+#book-appointment-wizard #steps {
+    float: none;
+    display: block;
+    overflow: auto;
+    margin: 15px auto;
+    width: 190px;
+}
+
+#book-appointment-wizard #book-appointment-form #book-appointment-submit {
+    width: 100%;
+    margin-right: 0;
+}
+
+#book-appointment-wizard #form-message {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#book-appointment-wizard .wizard-frame {
+    height: auto;
+    padding: 15px;
+}
+
+#book-appointment-wizard .wizard-frame .frame-container {
+    height: auto;
+    min-height: 500px;
+    padding: 15px 0;
+}
+
+#book-appointment-wizard .frame-container .frame-title {
+    font-weight: lighter;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #666;
+}
+
+#book-appointment-wizard .frame-container .frame-content {
+    float: none;
+}
+
+#book-appointment-wizard .wizard-frame .command-buttons {
+    float: none;
+    margin: 15px auto;
+    text-align: center;
+}
+
+#book-appointment-wizard .wizard-frame .command-buttons .btn {
+    min-width: 120px;
+    margin-right: 10px;
+}
+
+#book-appointment-wizard .wizard-frame .command-buttons .btn:last-child {
+    margin-right: 0;
+}
+
+#book-appointment-wizard .wizard-frame .flatpickr-calendar {
+    margin: 25px auto;
+}
+
+#book-appointment-wizard .wizard-frame #select-time {
+    max-width: 288px;
+    margin: auto;
+    padding: 15px 0;
+}
+
+#book-appointment-wizard .book-step {
+    display: inline-block;
+    height: 35px;
+    width: 35px;
+    float: left;
+    background: #225d4d;
+    padding: 8px;
+    margin-right: 12px;
+    margin-top: 6px;
+    border-radius: 0.25rem;
+    transition: all 0.3s linear;
+}
+
+#book-appointment-wizard .book-step:last-child {
+    margin-right: 0;
+}
+
+#book-appointment-wizard .book-step strong {
+    font-size: 12px;
+    display: block;
+    text-align: center;
+    color: #0bb98d;
+    transition: all 0.3s linear;
+    cursor: default;
+}
+
+#book-appointment-wizard .active-step {
+    display: inline-block;
+    height: 45px;
+    width: 45px;
+    float: left;
+    background: #fff;
+    padding: 7px;
+    margin-right: 13px;
+    margin-top: 0;
+}
+
+#book-appointment-wizard .active-step strong {
+    color: #429a82;
+    font-size: 21px;
+}
+
+#book-appointment-wizard #frame-footer {
+    padding: 15px;
+    text-align: center;
+    border-top: 1px solid #ebeef1;
+}
+
+#book-appointment-wizard #available-hours {
+    overflow: auto;
+    margin: 15px 0;
+    padding-right: 10px;
+    width: auto;
+    max-height: 250px;
+}
+
+#book-appointment-wizard #available-hours div {
+    margin-right: 30px;
+}
+
+#book-appointment-wizard #available-hours .available-hour {
+    margin-bottom: 10px;
+}
+
+#book-appointment-wizard #available-hours .selected-hour {
+    background-color: #439a82;
+    border-color: #439a82;
+    color: white;
+}
+
+#book-appointment-wizard .span3 {
+    min-width: 270px; /* This is especially needed for ie8 */
+}
+
+#book-appointment-wizard #select-timezone {
+    margin-bottom: 15px;
+}
+
+#book-appointment-wizard #appointment-details p,
+#book-appointment-wizard #customer-details p {
+    font-size: 16px;
+    line-height: 28px;
+}
+
+#book-appointment-wizard #wizard-frame-1 label {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+#book-appointment-wizard #wizard-frame-1 select {
+    margin-bottom: 25px;
+}
+
+#book-appointment-wizard .captcha-title {
+    float: left;
+    margin: 7px 0 10px 0;
+}
+
+#book-appointment-wizard .captcha-title .fa-sync-alt {
+    cursor: pointer;
+    transition: all 0.3s linear;
+}
+
+#book-appointment-wizard .captcha-title .fa-sync-alt:hover {
+    color: #1a865f;
+}
+
+#book-appointment-wizard .captcha-image {
+    float: left;
+    margin-bottom: 20px;
+    border-radius: 3px;
+}
+
+#book-appointment-wizard .captcha-text {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#book-appointment-wizard #service-description {
+    overflow-y: auto;
+    clear: both;
+    max-height: 153px;
+    box-shadow: none;
+}
+
+#book-appointment-wizard #select-language,
+#book-appointment-wizard .backend-link {
+    display: block;
+    min-width: 120px;
+    margin: 15px auto;
+    padding: 5px;
+}
+
+.popover .popover-title {
+    text-align: center;
+}
+
+.popover .popover-content #language-list .language {
+    margin: 15px 0;
+}
+
+#book-appointment-wizard #wizard-frame-4 .frame-container .frame-content {
+    max-width: 630px;
+}
+
+@media (min-width: 768px) {
+    .wrapper {
+        min-height: 100vh;
+    }
+
+    #book-appointment-wizard {
+        border-radius: 0.25rem;
+        overflow: hidden;
+        box-shadow: rgba(138, 195, 255, 0.12) 0 1px 5px 0;
+    }
+
+    #book-appointment-wizard #company-name {
+        text-align: left;
+        display: inline-block;
+        float: left;
+        margin: 0 auto;
+        min-width: 400px;
+        line-height: 1.4;
+
+        #company-logo {
+            display: inline-block;
+            float: left;
+            margin-right: 14px;
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+    }
+
+    #book-appointment-wizard #steps {
+        display: inline-block;
+        float: right;
+        margin: 5px auto;
+    }
+
+    #book-appointment-wizard .wizard-frame {
+        padding: 10px 20px;
+    }
+
+    #book-appointment-wizard .wizard-frame .command-buttons {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    #book-appointment-wizard .captcha-title {
+        margin-right: 20px;
+        margin-top: 7px;
+    }
+
+    #book-appointment-wizard .captcha-image {
+        float: right;
+    }
+
+    #book-appointment-wizard #select-language {
+        width: 100px;
+        padding: 5px;
+        margin: 5px auto;
+    }
+
+    #book-appointment-wizard #frame-footer small {
+        display: flex;
+    }
+
+    #book-appointment-wizard .footer-powered-by,
+    #book-appointment-wizard .footer-options {
+        width: 50%;
+    }
+
+    #book-appointment-wizard .footer-powered-by {
+        text-align: left;
+        padding: 5px 5px 5px 0;
+    }
+
+    #book-appointment-wizard .footer-options {
+        text-align: right;
+    }
+
+    #book-appointment-wizard #select-language {
+        display: inline-block;
+    }
+
+    #book-appointment-wizard .backend-link {
+        display: inline-block;
+        min-width: 120px;
+        padding: 5px;
+        margin: 5px 0;
+    }
+}
+
+/* BOOK SUCCESS & MESSAGE
+   ------------------------------------------------------------------------- */
+
+#message-frame,
+#success-frame {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 860px);
+    margin: 0 auto !important;
+    background: transparent;
+    color: #fff;
+    text-align: center;
+    height: auto;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0;
+    box-shadow: none;
+}
+
+#message-frame .alert,
+#success-frame .alert {
+    margin-top: 20px;
+}
+
+#message-frame #message-icon,
+#success-frame #success-icon {
+    margin-top: 20px;
+    margin-right: 20px;
+    width: 64px;
+    display: block;
+    margin: auto;
+    float: none !important;
+}
+
+#success-frame .btn {
+    margin-bottom: 10px;
+    width: 80%;
+    max-width: 300px;
+}
+
+.booking-success__content {
+    padding: clamp(38px, 7vw, 78px) clamp(20px, 6vw, 72px);
+}
+
+.booking-success__brand img {
+    display: block;
+    width: min(245px, 70vw);
+    height: auto;
+    margin: 0 auto 38px;
+}
+
+.booking-success__status {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 22px;
+}
+
+.booking-success__check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.35rem;
+}
+
+.booking-success__title {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #fff;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.25;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.booking-success__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 36px auto 30px;
+}
+
+.booking-success__btn {
+    min-width: 220px;
+    min-height: 46px;
+    padding: 11px 18px;
+    border-radius: 3px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.booking-success__btn:hover,
+.booking-success__btn:focus {
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.booking-success__btn--primary {
+    border-color: #fff;
+    color: #242424;
+    background: #fff;
+}
+
+.booking-success__btn--primary:hover,
+.booking-success__btn--primary:focus {
+    color: #242424;
+    background: #e9e9e9;
+    border-color: #e9e9e9;
+}
+
+.booking-success__btn--secondary {
+    border-color: rgba(255, 255, 255, 0.58);
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.booking-success__btn--secondary:hover,
+.booking-success__btn--secondary:focus {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: #fff;
+}
+
+.booking-success__notice,
+.booking-success__warning {
+    margin: 0 auto;
+    color: #e3e3e3;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.booking-success__warning {
+    margin-top: 6px;
+    color: #fff;
+    font-weight: 600;
+}
+
+@media (min-width: 768px) {
+    #message-frame,
+    #success-frame {
+        height: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .booking-success__brand img {
+        margin-bottom: 30px;
+    }
+
+    .booking-success__actions {
+        margin-top: 28px;
+    }
+
+    .booking-success__btn {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* CANCEL APPOINTMENT
+   ------------------------------------------------------------------------- */
+
+.booking-header-bar {
+    padding: 15px 0;
+    margin: 0;
+    background: #f3f2e7;
+    border-bottom: 1px solid #e4e1c9;
+    text-align: center;
+}
+
+.ui-dialog .ui-dialog-title {
+    font-size: 1.2em;
+}
+
+@media (min-width: 768px) {
+    .booking-header-bar {
+        padding: 15px 0;
+        margin: 0;
+        background: #f3f2e7;
+        border-bottom: 1px solid #e4e1c9;
+        text-align: left;
+    }
+}
+
+/* VISUALZ BOOKING THEME */
+:root {
+    --booking-ink: #242424;
+    --booking-surface: rgba(247, 247, 247, 0.97);
+    --booking-dark: #242424;
+    --booking-dark-soft: #3f3f3f;
+}
+
+body {
+    color: var(--booking-ink);
+    background-color: #777;
+    background-image: linear-gradient(rgba(25, 25, 25, 0.56), rgba(25, 25, 25, 0.56)), url('https://visualz-studio.com/assets/img/studio1.jpg'), repeating-linear-gradient(135deg, #737373 0, #737373 12px, #686868 12px, #686868 24px);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+#main {
+    background: transparent;
+}
+
+#book-appointment-wizard {
+    background: var(--booking-surface);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+}
+
+#book-appointment-wizard #header {
+    background: var(--booking-dark) !important;
+}
+
+#book-appointment-wizard #company-name {
+    color: #f4f4f4;
+}
+
+#book-appointment-wizard #company-name .display-booking-selection {
+    color: #d8d8d8 !important;
+    border-right-color: #d8d8d8 !important;
+}
+
+#book-appointment-wizard .book-step {
+    background: #565656 !important;
+}
+
+#book-appointment-wizard .book-step strong {
+    color: #f1f1f1 !important;
+}
+
+#book-appointment-wizard .active-step {
+    background: #f1f1f1 !important;
+}
+
+#book-appointment-wizard .active-step strong,
+#book-appointment-wizard .frame-container .frame-title {
+    color: #363636;
+}
+
+#book-appointment-wizard #frame-footer {
+    padding: 22px 24px 18px;
+    color: #f3f3f3;
+    background: #202020 !important;
+    border-top: 0;
+}
+
+.booking-footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 0 auto;
+}
+
+.booking-footer__brand,
+.booking-footer__actions,
+.booking-footer__links {
+    display: flex;
+    align-items: center;
+}
+
+.booking-footer__brand,
+.booking-footer__actions {
+    gap: 18px;
+}
+
+.booking-footer__brand {
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.booking-footer__back-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.booking-footer__back-label {
+    color: #d0d0d0;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.booking-footer__logo {
+    display: block;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.booking-footer__logo img {
+    display: block;
+    width: 142px;
+    max-width: 42vw;
+    height: auto;
+}
+
+.booking-footer__copyright {
+    margin: 0;
+    color: #d0d0d0;
+    font-size: 0.75rem;
+}
+
+.booking-footer__copyright a,
+.booking-footer__copyright a:hover,
+.booking-footer__copyright a:focus {
+    color: #fff;
+}
+
+.booking-footer__actions,
+.booking-footer__links {
+    gap: 9px;
+}
+
+.booking-footer__actions {
+    gap: 18px;
+}
+
+.booking-language .dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    border: 1px solid #777;
+    border-radius: 4px;
+    padding: 0 12px;
+    gap: 8px;
+    color: #fff;
+    background: var(--booking-dark-soft);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.booking-language .dropdown-toggle:hover,
+.booking-language .dropdown-toggle:focus,
+.booking-language .dropdown-toggle.show {
+    color: #fff;
+    background: #5b5b5b;
+    border-color: #bdbdbd;
+}
+
+.booking-language .dropdown-menu {
+    min-width: 100%;
+    margin-bottom: 6px;
+    padding: 4px 0;
+    border: 1px solid #777;
+    background: #242424;
+}
+
+.booking-language .dropdown-item {
+    color: #fff;
+    font-size: 0.8rem;
+}
+
+.booking-language .dropdown-item:hover,
+.booking-language .dropdown-item:focus {
+    color: #fff;
+    background: #5b5b5b;
+}
+
+@media (max-width: 767.98px) {
+    #book-appointment-wizard #frame-footer {
+        padding: 18px 16px 16px;
+    }
+
+    .booking-footer__inner,
+    .booking-footer__brand,
+    .booking-footer__actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .booking-footer__inner {
+        gap: 12px;
+    }
+
+    .booking-footer__actions {
+        gap: 10px;
+    }
+
+    .booking-footer__brand {
+        flex-direction: column;
+        gap: 6px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .booking-footer__logo img {
+        width: 128px;
+    }
+}
+
+/* ROTATING BOOKING BACKGROUND */
+body {
+    position: relative;
+    overflow-x: hidden;
+    background: #000;
+}
+
+.booking-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #454545;
+    min-height: 100%;
+    isolation: isolate;
+}
+
+.booking-background::after {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    content: '';
+    background: rgba(0, 0, 0, 0.72);
+}
+
+.booking-background__image {
+    position: absolute;
+    inset: -2%;
+    background-color: #454545;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    opacity: 0;
+    transform: scale(1.04);
+    animation: booking-background-rotate 36s ease-in-out infinite;
+    animation-delay: var(--booking-background-delay, 0s);
+    will-change: opacity, transform;
+}
+
+.booking-background__image {
+    background-image: var(--booking-background-image);
+}
+
+@keyframes booking-background-rotate {
+    0%, 6% { opacity: 1; transform: scale(1.04); }
+    10%, 100% { opacity: 0; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1.04); }
+}
+
+#main {
+    position: relative;
+    z-index: 1;
+    min-height: 100%;
+    background: transparent !important;
+    overflow: visible !important;
+}
+
+#book-appointment-wizard {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#book-appointment-wizard .wizard-frame,
+#book-appointment-wizard .frame-container,
+#book-appointment-wizard .frame-content {
+    background: transparent;
+}
+
+#book-appointment-wizard .frame-container .frame-title {
+    color: #fff !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+#book-appointment-wizard .frame-content {
+    color: #fff;
+}
+
+#book-appointment-wizard .frame-content .form-label {
+    color: #fff;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .booking-background__image { animation: none; }
+    .booking-background__image:first-child { opacity: 1; }
+    .booking-background__image:not(:first-child) { opacity: 0; }
+}
+
+@media (max-width: 767.98px) {
+    .booking-background__image { background-position: 58% center; }
+    #book-appointment-wizard { min-height: 100vh; }
+    #book-appointment-wizard .wizard-frame { padding: 12px; }
+    #book-appointment-wizard .wizard-frame .frame-container { min-height: 0; padding: 18px 0; }
+    #book-appointment-wizard .frame-container .frame-title { margin-bottom: 22px; font-size: 1.7rem; }
+}

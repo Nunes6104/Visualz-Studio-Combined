@@ -1,0 +1,57 @@
+<?php
+
+return [
+    'meta.locale' => 'pt',
+    'meta.description' => 'Aqui na Visualz Studio é onde a arte e o cuidado se encontram na excelência em barbearia e tatuagem. Aqui, não criamos apenas visuais - criamos confiança.',
+
+    'nav.menu' => 'Menu',
+    'nav.team' => 'Equipa',
+    'nav.info' => 'Infos',
+    'nav.book' => 'Agenda Agora',
+    'nav.home' => 'Pagina Inicial',
+    'nav.services' => 'Serviços',
+    'nav.top' => 'Topo',
+
+    'language.label' => 'Idioma',
+    'language.english' => 'English',
+    'language.portuguese' => 'Português',
+    
+    'home.hero.top' => 'Our Vision, Your Visual',
+    'home.hero.bottom' => "We don't do normal",
+    'home.hero.book' => 'Marca Agora',
+    'home.team.title' => 'Barbeiros',
+    'home.card.about' => 'Sobre Mim',
+    'home.card.book' => 'Agenda!',
+    'home.contacts.title' => 'Contactos',
+    'home.hours.title' => 'Horário de Abertura',
+    'home.hours.weekdays' => 'Segunda/Sexta: 09:00AM - 07:30PM',
+    'home.hours.saturday' => 'Sábado: 09:00AM - 06:00PM',
+    'home.hours.sunday' => 'Domingo: Fechado',
+    'home.email' => 'Email',
+    'home.phone' => 'Telemóvel',
+    'home.address' => 'Localização',
+    'home.review' => 'Clica aqui e deixa a tua opinião!',
+
+    'footer.social' => 'Junta-te a nos nas redes sociais',
+    'footer.privacy' => 'Política de Privacidade',
+    'footer.rights' => 'Todos os direitos reservados.',
+    
+    'team.cta' => 'Marca Agora',
+    'team.services.title' => 'Os Meus Serviços',
+    'team.booking.title' => 'Marca o Teu Agendamento',
+    'privacy.title' => 'Política de Privacidade',
+
+    'error.bad_request' => 'Pedido inválido',
+    'error.unauthorized' => 'Acesso não autorizado',
+    'error.forbidden' => 'Acesso proibido',
+    'error.not_found' => 'Página não encontrada',
+    'error.method_not_allowed' => 'Método não permitido',
+    'error.timeout' => 'O pedido expirou',
+    'error.too_many_requests' => 'Demasiados pedidos',
+    'error.server' => 'Erro interno do servidor',
+    'error.gateway' => 'Erro de comunicação',
+    'error.unavailable' => 'Serviço indisponível',
+    'error.gateway_timeout' => 'O tempo de resposta expirou',
+    'error.description' => 'A página que procuras não está disponível ou ocorreu um problema inesperado.',
+    'error.home' => 'Voltar à página inicial',
+];

@@ -1,0 +1,48 @@
+/*Settings to font size*/
+h1 {
+  font-size: 220px;
+}
+
+/* Center logo only when have 1440px*/
+/*Override the centering between 1251px and 1439px */
+@media (min-width: 991px) and (max-width: 1439px) {
+  .navbar .navbar-brand {
+    position: absolute;
+    left: 5% !important;
+    transform: none !important;
+    transition: none;
+  }
+}
+@media (min-width: 1440px) {
+  .navbar .navbar-brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: left 0.5s ease;
+  }
+}
+
+
+/*Align container to be below navbar when is called*/
+/*Adjust font size*/
+@media (max-width: 992px) {
+  h1 {
+    font-size: 150px;
+  }
+}
+@media (max-width: 990px) {
+}
+@media (max-width: 450px) {
+}
+@media (max-width: 440px) {
+  h2 {
+    font-size: 4rem;
+  }
+}
+@media (max-width: 400px) {
+  h1 {
+    font-size: 120px;
+  }
+}
+@media (max-width: 346px) {
+}

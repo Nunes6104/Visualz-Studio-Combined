@@ -1,0 +1,8 @@
+/appointments/config.php
+/appointments/vendor/
+/appointments/storage/*/*
+!/appointments/storage/*/.htaccess
+!/appointments/storage/*/index.html
+.env
+.env.*
+!.env.example

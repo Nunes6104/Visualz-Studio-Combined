@@ -1,0 +1,469 @@
+/*Default start settings*/
+body {
+  background-color: #8d8d8d;
+  font-family: "Abel", sans-serif;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+.bebas-neue {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.rajdhani-light {
+font-family: 'Rajdhani', sans-serif;
+  font-size: 0.8em; /* Smaller than main text */
+  font-weight: bolder;
+  letter-spacing: 0.2em; /* Wide spacing like in your image */
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.abel-reg {
+  font-family: "Abel", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+#navbar-set {
+  background-color: #9d9d9d;
+}
+
+@media (max-width: 991.98px) {
+  #navbar-set .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 0 1.5rem 1rem;
+    background-color: #9d9d9d;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  #navbar-set .navbar-nav {
+    margin-top: 1rem;
+  }
+}
+
+
+/*Language option*/
+.fixed-lang {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1050;
+}
+
+.fixed-lang .btn {
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+
+/*Settings to font size*/
+h1 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 290px;
+  line-height: 0.7;
+}
+
+h2 {
+  font-size: 6rem;
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  line-height: 0.8;
+}
+
+
+/*Nav Bar visual effects*/
+/* Default logo */
+.logo-wrapper {
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
+  width: auto;
+  max-width: 250px;
+  height: auto;
+}
+
+/*Logo behavior*/
+.logo-wrapper .logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.5s ease;
+}
+.logo-wrapper .logo-hover {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.7s ease;
+}
+
+/*Hover image initially hidden*/
+.logo-wrapper .logo-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+/* Hover effect */
+.logo-wrapper:hover .logo-hover {
+  opacity: 1;
+}
+.logo-wrapper:hover .logo {
+  opacity: 0;
+}
+
+/*Center logo*/
+@media (min-width: 1251px) {
+  .navbar .navbar-brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: left 0.5s ease;
+  }
+}
+
+/* Resize logo below 992px */
+@media (max-width: 992px) {
+  .logo-wrapper {
+    transition: width 0.3s ease;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 450px) {
+  .logo-wrapper {
+    max-width: 200px;
+    transition: width 0.3s ease;
+  }
+  h2 {
+    font-size: 4rem;
+    transition: 0.5s;
+  }
+}
+@media (max-width: 400px) {
+  .logo-wrapper {
+    max-width: 150px;
+    transition: width 0.3s ease;
+  }
+}
+@media (max-width: 346px) {
+  .logo-wrapper {
+    max-width: 120px;
+    transition: width 0.3s ease;
+  }
+}
+
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  line-height: 0.5;
+  transition: transform 0.5s ease, color 0.5s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 0;
+  height: 2px;
+  background-color: #212121;
+  transition: width 0.8s ease, left 0.8s ease;
+}
+
+.nav-link:hover {
+  transform: scale(1.1);
+  color: #212121;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+
+/*Carousel Background*/
+.team-hero-shell {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+#backgroundCarousel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  background-color: #232323;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5), 0 -10px 20px rgba(0,0,0,0.5);
+}
+
+#backgroundCarousel .carousel-inner,
+#backgroundCarousel .carousel-item {
+  height: 100%;
+}
+
+#backgroundCarousel .carousel-item img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  filter: brightness(45%);
+}
+
+
+/*Overlay Content*/
+.content {
+  position: relative;
+  margin-top: 1.5rem;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  color: #232323;
+  text-shadow: none;
+  padding: 2rem;
+  z-index: 10;
+}
+
+.content-overlay {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+.team-hero-image {
+  border-radius: 20px;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+}
+
+.content p {
+  font-size: 1.3rem;
+}
+
+.btn-book {
+  background-color: #8d8d8d;
+  color: #fff;
+  padding: 1rem 3rem;
+  font-size: 30px;
+  border-radius: 50px;
+  border: none;
+  transition: 0.5s;
+}
+
+.btn-book:hover {
+  background-color: #666666;
+  color: #ececec;
+  transform: scale(1.05);
+}
+
+/*Services Section*/
+.services {
+  color: #2e2e2e;
+  padding: 5rem 2rem;
+}
+
+.service-card {
+  background-color: #1e1e1e;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  background-color: #252525;
+}
+
+.service-card img {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+
+
+.container {
+  scroll-margin-top: var(--navbar-height, 85px);
+}
+
+#services {
+  scroll-margin-top: var(--navbar-height, 85px);
+}
+@media (max-width: 992px) {
+  .team-hero-image {
+    height: 300px;
+  }
+}
+
+/*Slide reveal Effects*/
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.6s ease-out;
+  transition-delay: 0.3s;
+}
+/* When the element is visible */
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-top {
+  opacity: 0;
+  transform: translateY(-50px);
+  transition: all 0.6s ease-out;
+  transition-delay: 0.3s;
+}
+/* When the element is visible */
+.reveal-top.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-book {
+  opacity: 0;
+  transform: translate(-100px);
+  transition: all 0.5s ease-out;
+  transition-delay: 0.2s;
+}
+.reveal-book.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Team pages share the responsive foundation from style.css. */
+.team-hero-shell {
+  min-height: min(760px, calc(100svh - var(--navbar-height)));
+  display: grid;
+  align-items: center;
+}
+
+.content {
+  width: 100%;
+  margin-top: 0;
+  padding: clamp(2rem, 6vw, 6rem) clamp(1.25rem, 5vw, 4rem);
+}
+
+.team-hero-image {
+  border-radius: 0.25rem;
+  border: 1px solid rgba(80, 80, 78, 0.55);
+  box-shadow: 18px 18px 0 rgba(119, 119, 116, 0.85);
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.team-hero-image:hover {
+  transform: translate(-5px, -5px);
+  box-shadow: 24px 24px 0 rgba(119, 119, 116, 0.95);
+}
+
+.content-overlay h2 {
+  color: #f1eee8;
+  font-size: clamp(4rem, 9vw, 8rem);
+}
+
+.content-overlay p {
+  max-width: 42rem;
+  color: rgba(241, 238, 232, 0.9);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  letter-spacing: 0.08em;
+}
+
+.services {
+  max-width: 1320px;
+  padding: clamp(4rem, 8vw, 8rem) clamp(1.25rem, 3vw, 2rem);
+}
+
+.services h2 {
+  color: var(--ink);
+}
+
+.service-card {
+  height: 100%;
+  border-radius: 0.25rem;
+  background: var(--ink);
+  box-shadow: 0 14px 28px rgba(23, 23, 23, 0.15);
+}
+
+.service-card:hover {
+  background: #303030;
+  transform: translateY(-8px);
+}
+
+@media (max-width: 767.98px) {
+  .team-hero-shell {
+    min-height: auto;
+  }
+
+  .content-overlay {
+    row-gap: 2rem;
+  }
+
+  .team-hero-image {
+    max-width: 88%;
+    margin-inline: auto;
+  }
+
+  .content-overlay h2 {
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  .content-overlay p {
+    text-align: center;
+  }
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#navbar-set {
+  background: rgba(213, 213, 210, 0.92);
+}
+
+@media (max-width: 991.98px) {
+  #navbar-set .navbar-collapse {
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 14px 24px rgba(23, 23, 23, 0.12);
+  }
+
+  #navbar-set .nav-link {
+    color: var(--ink);
+  }
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.5s ease-out;
+  transition-delay: 0.4s;
+}
+.reveal-left.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.5s ease-out;
+  transition-delay: 0.4s;
+}
+.reveal-right.active {
+  opacity: 1;
+  transform: translateX(0);
+}

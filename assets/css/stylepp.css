@@ -1,0 +1,31 @@
+.privacy-policy-content { 
+    max-width:900px; 
+    margin:0 auto; 
+    background:#fff; 
+    padding:28px; 
+    border-radius:8px; 
+    box-shadow:0 6px 24px rgba(20,20,40,0.06); }
+.privacy-policy-content p {
+    margin:0 0 14px; 
+}
+.privacy-policy-content ul { 
+    margin:0 0 14px 20px; 
+}
+.privacy-policy-content .meta { 
+    color:#555; 
+    font-size:0.95rem; 
+    margin-bottom:18px; 
+}
+.privacy-policy-content a { 
+    color:#0b63d6; 
+    text-decoration:none; 
+}
+.privacy-policy-content a:hover { 
+    text-decoration:underline; 
+}
+.privacy-policy-content .contact { 
+    background:#f5f7fb; 
+    padding:12px; 
+    border-radius:6px; 
+    margin-top:18px; 
+}

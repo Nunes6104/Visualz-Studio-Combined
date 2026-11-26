@@ -1,0 +1,57 @@
+<?php
+
+return [
+    'meta.locale' => 'en',
+    'meta.description' => "Here at Visualz Studio is where art and care come together in barbering and tattooing. Here, we don't just create looks - we create confidence.",
+    
+    'nav.menu' => 'Menu',
+    'nav.team' => 'Team',
+    'nav.info' => 'Infos',
+    'nav.book' => 'Book Now',
+    'nav.home' => 'Home Page',
+    'nav.services' => 'Services',
+    'nav.top' => 'Go Top',
+    
+    'language.label' => 'Language',
+    'language.english' => 'English',
+    'language.portuguese' => 'Português',
+    
+    'home.hero.top' => 'Our vision, your visual',
+    'home.hero.bottom' => "we don't do normal",
+    'home.hero.book' => 'book now',
+    'home.team.title' => 'Barbers',
+    'home.card.about' => 'About me',
+    'home.card.book' => 'Book Now!',
+    'home.contacts.title' => 'Contacts',
+    'home.hours.title' => 'Opening hours',
+    'home.hours.weekdays' => 'Monday/Friday: 09:00AM - 07:30PM',
+    'home.hours.saturday' => 'Saturday: 09:00AM - 06:00PM',
+    'home.hours.sunday' => 'Sunday: Closed',
+    'home.email' => 'Email',
+    'home.phone' => 'Phone Number',
+    'home.address' => 'Address',
+    'home.review' => 'Leave your review here!',
+    
+    'footer.social' => 'Join us in our social media',
+    'footer.privacy' => 'Privacy Policy',
+    'footer.rights' => 'All Rights Reserved.',
+    
+    'team.cta' => 'Book Now',
+    'team.services.title' => 'My Services',
+    'team.booking.title' => 'Book Your Appointment',
+    'privacy.title' => 'Privacy Policy',
+
+    'error.bad_request' => 'Bad request',
+    'error.unauthorized' => 'Unauthorized access',
+    'error.forbidden' => 'Access forbidden',
+    'error.not_found' => 'Page not found',
+    'error.method_not_allowed' => 'Method not allowed',
+    'error.timeout' => 'Request timed out',
+    'error.too_many_requests' => 'Too many requests',
+    'error.server' => 'Internal server error',
+    'error.gateway' => 'Communication error',
+    'error.unavailable' => 'Service unavailable',
+    'error.gateway_timeout' => 'Gateway timed out',
+    'error.description' => 'The page you are looking for is unavailable or something unexpected happened.',
+    'error.home' => 'Back to the home page',
+];
