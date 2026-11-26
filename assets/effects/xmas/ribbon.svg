@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 34">
+  <path d="M4 3H164L156 15L164 27H4L12 15Z" fill="#792f35"/>
+  <path d="M15 0H153V25H15Z" fill="#9b3c42"/>
+  <path d="M18 3H150M18 22H150" stroke="#d7bb80" stroke-width=".7" opacity=".8"/>
+  <circle cx="25" cy="12.5" r="1.5" fill="#e2ca95"/>
+  <circle cx="143" cy="12.5" r="1.5" fill="#e2ca95"/>
+  <text x="84" y="16.5" text-anchor="middle" fill="#fff3d8" font-family="Georgia, serif" font-size="12" font-weight="bold" letter-spacing="1.2">MERRY XMAS</text>
+</svg>

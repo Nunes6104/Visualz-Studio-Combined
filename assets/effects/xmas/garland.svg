@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="64">
+  <defs>
+    <linearGradient id="red" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#d65b50"/>
+      <stop offset=".5" stop-color="#9d282e"/>
+      <stop offset="1" stop-color="#5d1d25"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#83a591"/>
+      <stop offset=".5" stop-color="#2e6656"/>
+      <stop offset="1" stop-color="#174438"/>
+    </linearGradient>
+    <g id="sprig" fill="none" stroke-linecap="round">
+      <path d="M0 0 Q20 3 43 14" stroke="#667254" stroke-width="1.5"/>
+      <path d="M5 1L0 8M9 2L5 12M13 3L10 15M17 4L15 17M21 5L20 19M25 7L26 21M29 9L32 22M33 10L37 22M37 12L42 21" stroke="#264d37" stroke-width="1.8"/>
+      <path d="M6 1L3 -5M10 2L9 -6M14 3L15 -6M18 4L21 -5M22 5L27 -3M26 7L32 -1M30 9L37 2M34 10L41 6" stroke="#315f43" stroke-width="1.7"/>
+      <path d="M9 3L4 10M16 5L13 15M23 7L23 17M30 10L33 19M12 2L11 -4M20 5L24 -3M28 8L34 2" stroke="#86a27b" stroke-width=".7"/>
+    </g>
+    <pattern id="garland" width="240" height="64" patternUnits="userSpaceOnUse">
+  <path d="M-5 4 Q30 16 60 7 T120 7 T180 7 T245 4" fill="none" stroke="#435d3e" stroke-width="5"/>
+  <g>
+    <use href="#sprig" x="-14" y="2"/>
+    <use href="#sprig" x="14" y="-2"/>
+    <use href="#sprig" x="43" y="1"/>
+    <use href="#sprig" x="72" y="-3"/>
+    <use href="#sprig" x="101" y="1"/>
+    <use href="#sprig" x="130" y="-2"/>
+    <use href="#sprig" x="159" y="1"/>
+    <use href="#sprig" x="188" y="-3"/>
+    <use href="#sprig" x="217" y="1"/>
+    <use href="#sprig" transform="translate(48 4) scale(-1 1)"/>
+    <use href="#sprig" transform="translate(109 4) scale(-1 1)"/>
+    <use href="#sprig" transform="translate(170 4) scale(-1 1)"/>
+    <use href="#sprig" transform="translate(231 4) scale(-1 1)"/>
+  </g>
+  <g fill="#a93835">
+    <circle cx="23" cy="12" r="2.5"/><circle cx="28" cy="14" r="2"/>
+    <circle cx="88" cy="10" r="2.4"/><circle cx="93" cy="12" r="2"/>
+    <circle cx="157" cy="13" r="2.4"/><circle cx="162" cy="11" r="2"/>
+    <circle cx="221" cy="12" r="2.5"/><circle cx="226" cy="14" r="2"/>
+  </g>
+  <g stroke="#d7bb80" stroke-width=".8" fill="none">
+    <path d="M42 13V32M120 12V39M198 13V30"/>
+  </g>
+  <g>
+    <path d="M39 31H45V34H39Z" fill="#d7bb80"/>
+    <circle cx="42" cy="43" r="10" fill="url(#red)"/>
+    <path d="M34 43H50M42 34V52" fill="none" stroke="#e8c99a" stroke-width=".7" opacity=".8"/>
+    <circle cx="38" cy="39" r="1.4" fill="#fff1d7" opacity=".7"/>
+    <path d="M117 38H123V41H117Z" fill="#d7bb80"/>
+    <circle cx="120" cy="50" r="11" fill="url(#green)"/>
+    <path d="M110 46H130M110 51H130M113 56H127" fill="none" stroke="#e8c99a" stroke-width="1"/>
+    <circle cx="116" cy="45" r="1.4" fill="#fff1d7" opacity=".7"/>
+    <path d="M195 29H201V32H195Z" fill="#d7bb80"/>
+    <circle cx="198" cy="41" r="10" fill="url(#red)"/>
+    <path d="M190 41Q198 34 206 41M190 41Q198 48 206 41" fill="none" stroke="#e8c99a" stroke-width=".8"/>
+    <circle cx="194" cy="37" r="1.4" fill="#fff1d7" opacity=".7"/>
+  </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="64" fill="url(#garland)"/>
+</svg>

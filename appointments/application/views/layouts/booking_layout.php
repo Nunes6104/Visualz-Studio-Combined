@@ -29,9 +29,10 @@
     <?php component('company_color_style', ['company_color' => vars('company_color')]); ?>
 
     <?php slot('styles'); ?>
+    <link rel="stylesheet" href="/assets/effects/xmas/xmas.css?v=4">
 </head>
 
-<body>
+<body class="seasonal-booking">
 <div class="booking-background" aria-hidden="true">
     <?php for ($background_index = 1; $background_index <= 12; $background_index++): ?>
         <span class="booking-background__image"

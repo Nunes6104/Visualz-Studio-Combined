@@ -57,6 +57,17 @@ value before starting PHP and add a Cloudflare WAF skip rule for requests whose
 `X-Visualz-Image-Sync` header equals that value. `VISUALZ_IMAGE_SOURCE_URL`
 overrides the download source.
 
+### Seasonal effects
+
+The shared website header and the public booking layouts load the Christmas
+effect from `assets/effects/xmas/`. It is static and decorative, and does not
+intercept pointer interactions. To disable or change it, remove or replace the
+stylesheet links in `includes/header.php` and in
+`appointments/application/views/layouts/booking_layout.php` and
+`appointments/application/views/layouts/message_layout.php`. Update the
+version in all three URLs when changing an effect. The booking administration
+area is unaffected.
+
 ## Production migration and rollback
 
 Do not deploy this provisional copy until source, dependencies, configuration,

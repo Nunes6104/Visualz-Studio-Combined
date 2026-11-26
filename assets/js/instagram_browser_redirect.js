@@ -3,14 +3,16 @@
 
     var userAgent = navigator.userAgent || '';
 
-    if (!/Instagram/i.test(userAgent)) {
+    var isAppleMobile = /iPhone|iPad|iPod/i.test(userAgent) ||
+        (/Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1);
+
+    if (!/Instagram/i.test(userAgent) || isAppleMobile) {
         return;
     }
 
     var externalUrl = window.location.href;
     var isPortuguese = /^pt(?:-|$)/i.test(document.documentElement.lang);
     var isAndroid = /Android/i.test(userAgent);
-    var isAppleMobile = /iPhone|iPad|iPod/i.test(userAgent);
     var modal = document.createElement('div');
     var style = document.createElement('style');
 
@@ -103,15 +105,11 @@
         (isPortuguese ? 'Abrir no seu navegador' : 'Open in your browser') +
         '</h1>' +
         '<p>' +
-        (isAppleMobile ?
-            (isPortuguese ? 'O bot\u00e3o tenta abrir o Chrome, se estiver instalado. Se n\u00e3o funcionar, toque no menu \u2026 do Instagram e escolha \u201cAbrir no navegador\u201d.' : 'The button tries to open Chrome if it is installed. If it does not work, tap Instagram\u2019s \u2026 menu and choose \u201cOpen in browser\u201d.') :
-            (isPortuguese ? 'Se o bot\u00e3o n\u00e3o funcionar, toque no menu \u2026 do Instagram e escolha \u201cAbrir no navegador\u201d.' : 'If the button does not work, tap Instagram\u2019s \u2026 menu and choose \u201cOpen in browser\u201d.')) +
+        (isPortuguese ? 'Se o bot\u00e3o n\u00e3o funcionar, toque no menu \u2026 do Instagram e escolha \u201cAbrir no navegador\u201d.' : 'If the button does not work, tap Instagram\u2019s \u2026 menu and choose \u201cOpen in browser\u201d.') +
         '</p>' +
-        ((isAndroid || isAppleMobile) && /^https?:\/\//i.test(externalUrl) ?
+        (isAndroid && /^https?:\/\//i.test(externalUrl) ?
             '<a class="instagram-browser-redirect__button" id="instagram-browser-redirect-button">' +
-            (isAppleMobile ?
-                (isPortuguese ? 'Tentar abrir no Chrome' : 'Try opening in Chrome') :
-                (isPortuguese ? 'Tentar abrir no navegador' : 'Try opening in browser')) +
+            (isPortuguese ? 'Tentar abrir no navegador' : 'Try opening in browser') +
             '</a>' : '') +
         '</div>';
 
@@ -121,8 +119,6 @@
         var destination = new URL(externalUrl);
         button.href = 'intent://' + destination.host + destination.pathname + destination.search + destination.hash +
             '#Intent;scheme=' + destination.protocol.replace(':', '') + ';end';
-    } else if (button && isAppleMobile) {
-        button.href = externalUrl.replace(/^https:/i, 'googlechromes:').replace(/^http:/i, 'googlechrome:');
     }
 
     var blockBackgroundInteraction = function (event) {

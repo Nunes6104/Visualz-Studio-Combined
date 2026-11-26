@@ -1,0 +1,49 @@
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: 1060;
+}
+
+body::before {
+  inset: 0;
+  border: 1px solid rgba(99, 130, 102, 0.45);
+  background:
+    url("ribbon.svg") center top / 168px 34px no-repeat,
+    url("holly.svg") left top / 84px 84px no-repeat,
+    url("garland.svg?v=4") left top / 100% 64px no-repeat;
+}
+
+body::after {
+  top: 0;
+  right: 0;
+  width: 84px;
+  height: 84px;
+  background: url("holly.svg") top left / contain no-repeat;
+  transform: scaleX(-1);
+}
+
+body.seasonal-booking::before,
+body.seasonal-booking::after {
+  z-index: 1040;
+}
+
+body:not(.seasonal-booking) #navbar-set {
+  padding-top: 64px;
+}
+
+body.seasonal-booking #book-appointment-wizard #header {
+  padding-top: 64px;
+}
+
+@media (max-width: 575.98px) {
+  body::before {
+    background-size: 140px 28px, 55px 55px, 100% 64px;
+  }
+
+  body::after {
+    width: 55px;
+    height: 55px;
+  }
+}
